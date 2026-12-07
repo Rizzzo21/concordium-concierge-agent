@@ -1,0 +1,23 @@
+# Dependencies
+node_modules/
+
+# Local run state — NEVER commit. run_results.json holds the identity object
+# and credential id for the Concierge account; tmp_sum_*.json holds on-chain
+# summaries. The seed lives outside the repo entirely (CONCIERGE_SEED_FILE).
+run_results.json
+tmp_sum_*.json
+
+# Logs
+*.log
+
+# Internal review / verification artefacts — NEVER commit to the public repo.
+# .verify-refs holds the plan + review (strategy, workspace notes); the
+# prompt/log/verdict files are working notes, not entry material.
+.verify-*
+.verify-refs/
+PREFLIGHT_VERDICT.md
+
+# Seed / env material must never land in the repo, wherever it is placed.
+seed
+*.seed
+.env*
