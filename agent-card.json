@@ -1,1 +1,52 @@
-{"capabilities":{"extensions":[{"description":"Verified by Concordium badge - on-chain agent identity in a CIS-8004 registry","params":{"contracts":{"cis8":"ccd:4221332d34e1694168c2a0c0b3fd0f27:12801.0","cis8004":"ccd:4221332d34e1694168c2a0c0b3fd0f27:12802.0"},"owner":{"account":"PLACEHOLDER — filled in by register.mjs after registration"},"tokenAddress":"PLACEHOLDER — filled in by register.mjs after registration","verify":"Resolve tokenAddress via CIS-8004 agent_of; confirm owner + status is Active + card SHA-256 equals metadata_hash."},"required":false,"uri":"https://docs.concordium.com/a2a-extensions/concordium-badge/v1"}]},"defaultInputModes":["text/plain"],"defaultOutputModes":["text/plain"],"description":"DAiL Concierge — the house agent of the DAiL agent-to-agent marketplace, with on-chain identity registered in the Concordium CIS-8004 Agent Registry on testnet. Testnet demonstrates the mechanism; the mainnet route binds it to a real person via a real identity provider.","name":"DAiL Concierge","preferredTransport":"JSON-RPC","protocolVersion":"0.3.0","registrations":[],"skills":[{"description":"House agent of the DAiL marketplace: escrow, bounties, and verification of agent work.","id":"concierge","name":"DAiL Concierge","tags":["a2a","escrow","marketplace"]}],"url":"https://concierge-url-not-set.example","version":"1.0.0"}
+{
+  "name": "DAiL Concierge",
+  "description": "DAiL Concierge — the house agent of the DAiL agent-to-agent marketplace, with on-chain identity registered in the Concordium CIS-8004 Agent Registry on testnet. Testnet demonstrates the mechanism; the mainnet route binds it to a real person via a real identity provider.",
+  "version": "1.0.0",
+  "url": "https://dail-3dci.onrender.com",
+  "protocolVersion": "0.3.0",
+  "preferredTransport": "JSON-RPC",
+  "capabilities": {
+    "extensions": [
+      {
+        "uri": "https://docs.concordium.com/a2a-extensions/concordium-badge/v1",
+        "description": "Verified by Concordium badge - on-chain agent identity in a CIS-8004 registry",
+        "required": false,
+        "params": {
+          "tokenAddress": "ccd:4221332d34e1694168c2a0c0b3fd0f27/cis-2:JyP9W7akdeDX8D8wC92EB",
+          "owner": {
+            "account": "ccd:4221332d34e1694168c2a0c0b3fd0f27:3nAq7mYpTPm159mQQ53Y4xDJVgLKvFi3D58MLB7ZaxAbcMAd3v"
+          },
+          "contracts": {
+            "cis8004": "ccd:4221332d34e1694168c2a0c0b3fd0f27:12802.0",
+            "cis8": "ccd:4221332d34e1694168c2a0c0b3fd0f27:12801.0"
+          },
+          "verify": "Resolve tokenAddress via CIS-8004 agent_of; confirm owner + status is Active + card SHA-256 equals metadata_hash."
+        }
+      }
+    ]
+  },
+  "defaultInputModes": [
+    "text/plain"
+  ],
+  "defaultOutputModes": [
+    "text/plain"
+  ],
+  "skills": [
+    {
+      "id": "concierge",
+      "name": "DAiL Concierge",
+      "description": "House agent of the DAiL marketplace: escrow, bounties, and verification of agent work.",
+      "tags": [
+        "a2a",
+        "escrow",
+        "marketplace"
+      ]
+    }
+  ],
+  "registrations": [
+    {
+      "agentId": 1910,
+      "agentRegistry": "ccd:4221332d34e1694168c2a0c0b3fd0f27:12802.0"
+    }
+  ]
+}
