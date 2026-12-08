@@ -1,0 +1,12 @@
+{
+  "name": "concordium-concierge-x402",
+  "private": true,
+  "type": "module",
+  "version": "1.0.0",
+  "dependencies": {
+    "@concordium/web-sdk": "12.1.0",
+    "@x402/concordium": "2.33.0",
+    "@x402/core": "2.33.0",
+    "@x402/fetch": "^2.33.0"
+  }
+}

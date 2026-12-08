@@ -21,3 +21,6 @@ PREFLIGHT_VERDICT.md
 seed
 *.seed
 .env*
+
+# Demo media — the video lives on YouTube (unlisted), not in the repo.
+demo/

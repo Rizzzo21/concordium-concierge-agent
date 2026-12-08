@@ -7,10 +7,25 @@ MIT) — see `ATTRIBUTION.md`.
 
 ## Status
 
-**Floor build (Dec 5, 2026).** The clean repo is ready; the Concierge
-registration has **not** run yet. It is blocked on the public repo URL:
-Tommy creates the empty public repo, then the pipeline runs against it.
-No wallet address, token id, or badge exists for the Concierge yet.
+**Registered on testnet (Dec 6, 2026).** The repo is pushed and the Concierge
+registration is complete and on-chain:
+
+| | |
+|---|---|
+| Registry | `<12802,0>` (canonical testnet CIS-8004 instance) |
+| Agent token | `1910` (`tokenIdHex` `7607000000000000`) |
+| Badge | `JyP9W7akdeDX8D8wC92EB` |
+| Owner account | `3nAq7mYpTPm159mQQ53Y4xDJVgLKvFi3D58MLB7ZaxAbcMAd3v` |
+| Card | pinned on-chain via `setAgentURI` — [pin tx `c9eff555…8172`](https://ccdexplorer.io/testnet/transaction/c9eff5560fa04ab1cd36a1bff8ef97f581a62b5201bba939cdd16eb1b6788172) |
+| Card sha256 | `a52a6a2e789869e48135d06a1e05c0a9ed7dfe5e70fd61f65a32ce3d5bff2fb1` |
+| MCP `check-badge` | `badge_valid: true`, no issues |
+
+The card is frozen exactly as pinned; changing `agent-card.json` would break
+the on-chain hash. The card is served from branch **`main`** (`config.mjs`
+hardcodes `main` in the raw URL), so pushes must go to `main`.
+
+Anyone can re-check this from a clean clone with `node verify.mjs` (see
+"Reproduce").
 
 ## What this proves — and what it does not
 
@@ -52,8 +67,7 @@ No wallet address, token id, or badge exists for the Concierge yet.
 - **No wasm shipped:** the CDS schema the pipeline needs is embedded as
   `cds-schema.hex` (11,208 bytes, extracted from the official CIS-8004
   module, mainnet instance `<10082,0>`). It is data — the parameter schema
-  the contract was deployed with — not code. It can be re-derived from the
-  on-chain module source via `getModuleSource`; see "CDS schema" below.
+  the contract was deployed with — not code. See "CDS schema" below for provenance.
 - **Honest README:** no "no secrets needed" unless true, no "every step a
   real successful tx", no byte-identity claim. The reference
   implementation's evidence is dspaid's and is not repeated here as ours.
@@ -61,17 +75,28 @@ No wallet address, token id, or badge exists for the Concierge yet.
 ## Reproduce
 
 ```bash
-git clone <the public repo URL — Tommy creates it>
+git clone https://github.com/Rizzzo21/concordium-concierge-agent
 cd concordium-concierge-agent
 npm install          # pinned deps: @concordium/web-sdk 9.2.0, @concordium/rust-bindings 3.3.0
+node verify.mjs      # fresh-clone verification, no secrets needed
 ```
 
+**Verifying (fresh clone).** `node verify.mjs` works from a clean checkout:
+when the local, gitignored `run_results.json` is absent it reads the public
+`evidence/results.public.json` (address, badge, token, registry, card URL and
+hash, tx hashes — nothing private). It checks the badge checksum/layout,
+`agentOf` on-chain owner/status/URI/hash, the served card's sha256, and the
+official MCP `check-badge`. `node verify.mjs --badge <token>` overrides the
+badge token from the loaded file.
+
+Registering a *new* agent (not needed to verify this one — and do not re-run
+it for this entry: it would rebuild a card that differs from the pinned one).
 Set the environment (the repo identity is required before registration):
 
 ```bash
 export CONCIERGE_GH_OWNER=<github owner>
 export CONCIERGE_GH_REPO=<repo name>
-# optional: export CONCIERGE_URL=<public URL for the card; Tommy's call>
+# optional: export CONCIERGE_URL=<public URL for the card>
 # optional: export CONCIERGE_SEED_FILE=<seed file; default ~/.config/concordium-concierge/seed>
 ```
 
@@ -106,11 +131,9 @@ lives in `cds-schema.hex` — the `concordium-schema` custom section extracted
 from the official CIS-8004 module bytes (mainnet instance `<10082,0>`,
 module ref `142462ff638f53b7bbeae8911d23579ed23e5e3c7e9a0353606019628121a5c6`).
 
-It can be re-derived without the wasm: the module already exists on
-testnet, so `getModuleSource` for that module ref returns the same bytes,
-and the same section extraction yields the same hex. The embedded copy is
-the deterministic, offline-readable form; the on-chain module is the
-authoritative source.
+It was produced by extracting the `concordium-schema` custom section from the
+official module's bytes; no extraction script ships in this repo, so treat the
+hex as a vendored data file. The on-chain module is the authoritative source.
 
 ## Files
 
@@ -119,12 +142,15 @@ authoritative source.
 - `config.mjs` — environment-driven configuration (no secrets).
 - `cds-schema.hex` — the CIS-8004 CDS schema (data, extracted from the
   official module; see above).
-- `agent-card.json` — the Concierge card. Placeholder until registration
-  fills in the token, owner, and badge; `register.mjs` regenerates it.
+- `agent-card.json` — the Concierge card, frozen as pinned on-chain (sha256
+  above). Do not regenerate it with `register.mjs`.
 - `run_results.json` — local run state (gitignored, never commit).
   `run_results.template.json` shows its shape with no secrets.
-- `evidence/` — the Concierge's own tx hashes and MCP JSON, populated by
-  runs. No seed, no `idObject`, no `credId` — ever.
+- `evidence/` — `results.public.json`: the Concierge's public on-chain facts
+  (address, badge, token, card hash, tx hashes), used by `verify.mjs` on a
+  fresh clone. Hand-assembled from the local run state; no code writes to
+  this folder. `pay.mjs` writes `payment-<ORDER_ID>.json` / `-refused.json`
+  records here (public facts only). No seed, no `idObject`, no `credId` — ever.
 - `LICENSE` (MIT, original copyright retained), `ATTRIBUTION.md`.
 
 ## Limitations
@@ -134,5 +160,5 @@ authoritative source.
   revealed on-chain, and the testnet identity is a placeholder.
 - The public testnet gRPC endpoint has multi-minute outage windows; the
   pipeline retries, and `verify.mjs` falls back to the MCP REST API.
-- `CONCIERGE_URL` (the card's `url` field) is unset until Tommy decides it
-  — the card carries an explicit placeholder until then.
+- `CONCIERGE_URL` sets the card's `url` field; the pinned card's `url` is
+  `https://dail-3dci.onrender.com`.

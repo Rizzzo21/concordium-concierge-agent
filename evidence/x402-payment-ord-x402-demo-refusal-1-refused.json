@@ -1,0 +1,22 @@
+{
+  "orderId": "ord-x402-demo-refusal-1",
+  "registry": "<12802,0>",
+  "badge": "JyP9W7akdeDX8D8wC92EB",
+  "tokenId": "1910",
+  "buyer": "3Nnk3Mtav1PwajSvs7QbBneUf2cbioVwZ7762XoCLvktB46hc6",
+  "buyerNote": "The buyer is a second account controlled by the builder, not an independent third party.",
+  "sponsor": "3nAq7mYpTPm159mQQ53Y4xDJVgLKvFi3D58MLB7ZaxAbcMAd3v",
+  "sponsorNote": "The sponsor/fee payer is the Concierge facilitator (the same account that is the payee).",
+  "timestamp": "2026-12-07T06:56:55.559Z",
+  "refused": true,
+  "nothingSent": true,
+  "demo": true,
+  "attemptedPayee": "4FmiTW2L4RvCsSVTjFAavYvrgnPLGNj43eiwPYmbhNqtAcMbWW",
+  "intendedPayee": "3nAq7mYpTPm159mQQ53Y4xDJVgLKvFi3D58MLB7ZaxAbcMAd3v",
+  "reasons": [
+    "client gate: payTo 4FmiTW2L4RvCsSVTjFAavYvrgnPLGNj43eiwPYmbhNqtAcMbWW is NOT the Concierge account (3nAq7mYpTPm159mQQ53Y4xDJVgLKvFi3D58MLB7ZaxAbcMAd3v)",
+    "could not build/verify the wrong-payee payload (fail closed): Invalid checksum"
+  ],
+  "facilitatorVerify": null,
+  "note": "x402 exact scheme, native CCD. The payment was refused before settlement; NO transaction was submitted to the network. Not escrow, not PLT."
+}

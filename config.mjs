@@ -2,13 +2,12 @@
 // No secrets live here and no secret is ever written into the repo.
 //
 // Required before registration:
-//   CONCIERGE_GH_OWNER   GitHub owner of the public repo (Tommy creates it)
+//   CONCIERGE_GH_OWNER   GitHub owner of the public repo
 //   CONCIERGE_GH_REPO    GitHub repo name (e.g. concordium-concierge-agent)
 //
 // Optional:
 //   CONCIERGE_URL        Public URL for the Concierge card's `url` field.
-//                        Tommy's call (WINNING_PLAN §10.9). Until it is set the
-//                        card carries an explicit placeholder — do not ship the
+//                        Until it is set the card carries an explicit placeholder — do not ship the
 //                        card with the placeholder as if it were real.
 //   CONCIERGE_SEED_FILE  Where the fresh seed lives. Default is OUTSIDE the
 //                        repo (~/.config/concordium-concierge/seed). The seed is
@@ -40,8 +39,7 @@ export const CARD_RAW_URL = `https://raw.githubusercontent.com/${GH_OWNER}/${GH_
 export function requireRepo() {
   if (!GH_OWNER || !GH_REPO) {
     throw new Error(
-      'CONCIERGE_GH_OWNER and CONCIERGE_GH_REPO must be set (the public repo ' +
-        'Tommy creates). See README.md.',
+      'CONCIERGE_GH_OWNER and CONCIERGE_GH_REPO must be set. See README.md.',
     );
   }
 }

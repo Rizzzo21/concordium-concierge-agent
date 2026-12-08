@@ -36,5 +36,5 @@ dspaid's, not ours, and is documented in the original repo, not claimed here.
 
 ## Courtesy
 
-A courtesy note to dspaid about the reuse is advisable (Tommy's call). The
+A courtesy note to dspaid about the reuse is advisable. The
 reuse itself is covered by the MIT license with this attribution kept.

@@ -1,7 +1,11 @@
 # Evidence
 
-Populated by `register.mjs` runs: the Concierge's own transaction hashes,
-saved MCP badge-check JSON, and dated verification output.
+Contains `results.public.json`: the Concierge's public, on-chain facts
+(address, badge token, token id, registry instance, card URL and sha256, and
+the credential/register/pin transaction hashes). It was assembled by hand from
+the local `run_results.json`; the only code that writes here is `pay.mjs`, and
+only the `payment-*.json` files described below.
+`node verify.mjs` reads it when `run_results.json` is absent (fresh clone).
 
 Rules for this folder:
 
@@ -13,3 +17,17 @@ Rules for this folder:
 - The reference implementation's evidence (dspaid, token `1007`) is **not**
   ours and does not go here — it lives in the original repo
   (https://github.com/DSP-AID/concordium-agent-registry-pack).
+
+## Payment records (`pay.mjs`)
+
+`node pay.mjs` is an identity-gated plain CCD payment (a `TransferWithMemo` on
+web-sdk 9.2.0 — a payment, not escrow, and not x402/PLT/sponsored). It writes
+one of two public files per order id. `payment-<ORDER_ID>.json` is written only
+after a finalized payment: order id, amount, payee, buyer address, badge, token
+id, tx hash, explorer link, timestamp, and a statement that the payment was
+gated on the badge check. `payment-<ORDER_ID>-refused.json` is written when the
+gate refuses (payee is not the on-chain owner of the badge, badge not Active, or
+the on-chain state could not be read): order id, attempted payee, on-chain owner,
+reason, timestamp, and `nothingSent: true`. The buyer is a second account
+controlled by the builder, not an independent party; its seed and identity
+state live outside the repo and never appear in these files.

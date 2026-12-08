@@ -1,0 +1,13 @@
+{
+  "network": "testnet",
+  "address": "3nAq7mYpTPm159mQQ53Y4xDJVgLKvFi3D58MLB7ZaxAbcMAd3v",
+  "badge": "JyP9W7akdeDX8D8wC92EB",
+  "tokenIdHex": "7607000000000000",
+  "tokenId": "1910",
+  "contract": { "index": "12802", "subindex": "0" },
+  "agentCardUrl": "https://raw.githubusercontent.com/Rizzzo21/concordium-concierge-agent/main/agent-card.json",
+  "cardSha256": "a52a6a2e789869e48135d06a1e05c0a9ed7dfe5e70fd61f65a32ce3d5bff2fb1",
+  "credTx": "c2572648bbf364d39a4f61bfa3889181f434a803ddf3130c12706dd384311f46",
+  "registerTx": "56cf66f154307f1df567e18c2ac47ef026bf79e693264509426187a05c46fd31",
+  "pinTx": "c9eff5560fa04ab1cd36a1bff8ef97f581a62b5201bba939cdd16eb1b6788172"
+}

@@ -1,0 +1,25 @@
+{
+  "orderId": "ord-x402-demo-refusal-2",
+  "registry": "<12802,0>",
+  "badge": "JyP9W7akdeDX8D8wC92EB",
+  "tokenId": "1910",
+  "buyer": "3Nnk3Mtav1PwajSvs7QbBneUf2cbioVwZ7762XoCLvktB46hc6",
+  "buyerNote": "The buyer is a second account controlled by the builder, not an independent third party.",
+  "sponsor": "3nAq7mYpTPm159mQQ53Y4xDJVgLKvFi3D58MLB7ZaxAbcMAd3v",
+  "sponsorNote": "The sponsor/fee payer is the Concierge facilitator (the same account that is the payee).",
+  "timestamp": "2026-12-07T06:57:28.404Z",
+  "refused": true,
+  "nothingSent": true,
+  "demo": true,
+  "attemptedPayee": "3Nnk3Mtav1PwajSvs7QbBneUf2cbioVwZ7762XoCLvktB46hc6",
+  "intendedPayee": "3nAq7mYpTPm159mQQ53Y4xDJVgLKvFi3D58MLB7ZaxAbcMAd3v",
+  "reasons": [
+    "client gate: payTo 3Nnk3Mtav1PwajSvs7QbBneUf2cbioVwZ7762XoCLvktB46hc6 is NOT the Concierge account (3nAq7mYpTPm159mQQ53Y4xDJVgLKvFi3D58MLB7ZaxAbcMAd3v)",
+    "facilitator /verify: isValid=false reason=recipient_mismatch"
+  ],
+  "facilitatorVerify": {
+    "isValid": false,
+    "invalidReason": "recipient_mismatch"
+  },
+  "note": "x402 exact scheme, native CCD. The payment was refused before settlement; NO transaction was submitted to the network. Not escrow, not PLT."
+}

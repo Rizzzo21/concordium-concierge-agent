@@ -1,0 +1,20 @@
+{
+  "orderId": "ord-concierge-demo-1",
+  "amountCcd": "1",
+  "amountMicroCcd": "1000000",
+  "payee": "3nAq7mYpTPm159mQQ53Y4xDJVgLKvFi3D58MLB7ZaxAbcMAd3v",
+  "buyer": "3Nnk3Mtav1PwajSvs7QbBneUf2cbioVwZ7762XoCLvktB46hc6",
+  "buyerNote": "The buyer is a second account controlled by the builder, not an independent third party.",
+  "badge": "JyP9W7akdeDX8D8wC92EB",
+  "tokenId": "1910",
+  "registry": "<12802,0>",
+  "onChainOwnerAtPayment": "3nAq7mYpTPm159mQQ53Y4xDJVgLKvFi3D58MLB7ZaxAbcMAd3v",
+  "txType": "TransferWithMemo (plain CCD transfer on @concordium/web-sdk 9.2.0; memo = order id, CBOR text)",
+  "txHash": "fb59e79e27ee5f90e3e8f8c2986407e98d42b1964075917e777f52b981343c87",
+  "explorer": "https://ccdexplorer.io/testnet/transaction/fb59e79e27ee5f90e3e8f8c2986407e98d42b1964075917e777f52b981343c87",
+  "finalized": true,
+  "payeeSeenInFinalizedSummary": true,
+  "timestamp": "2026-12-07T06:30:22.810Z",
+  "gate": "This payment was gated on the badge check: MCP check-badge valid, on-chain agentOf status Active, and the payee equals the on-chain owner of the badge — checked before buyer setup and again immediately before sending.",
+  "note": "A payment, not escrow. Not x402, not PLT, not sponsored: the buyer paid its own fee."
+}

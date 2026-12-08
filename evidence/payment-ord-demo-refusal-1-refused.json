@@ -1,0 +1,20 @@
+{
+  "orderId": "ord-demo-refusal-1",
+  "refused": true,
+  "nothingSent": true,
+  "demo": true,
+  "attemptedPayee": "demo-wrong-payee-not-a-real-address",
+  "onChainOwner": "3nAq7mYpTPm159mQQ53Y4xDJVgLKvFi3D58MLB7ZaxAbcMAd3v",
+  "badge": "JyP9W7akdeDX8D8wC92EB",
+  "tokenId": "1910",
+  "registry": "<12802,0>",
+  "reason": "intended payee is NOT the on-chain owner of the badge",
+  "gate": {
+    "mcpBadgeValid": true,
+    "statusActive": true,
+    "badgeRederived": true
+  },
+  "refusedAtStage": "pre-flight",
+  "timestamp": "2026-12-07T06:29:40.056Z",
+  "note": "The payment was gated on the badge check; the gate refused and NO transaction was sent. This is a payment gate, not escrow."
+}
