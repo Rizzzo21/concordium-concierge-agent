@@ -3,8 +3,9 @@
 Contains `results.public.json`: the Concierge's public, on-chain facts
 (address, badge token, token id, registry instance, card URL and sha256, and
 the credential/register/pin transaction hashes). It was assembled by hand from
-the local `run_results.json`; the only code that writes here is `pay.mjs`, and
-only the `payment-*.json` files described below.
+the local `run_results.json`; the code that writes here is `pay.mjs` (the
+`payment-*.json` files below) and `x402/client.mjs` (the `x402-payment-*.json`
+files below).
 `node verify.mjs` reads it when `run_results.json` is absent (fresh clone).
 
 Rules for this folder:
@@ -31,3 +32,16 @@ the on-chain state could not be read): order id, attempted payee, on-chain owner
 reason, timestamp, and `nothingSent: true`. The buyer is a second account
 controlled by the builder, not an independent party; its seed and identity
 state live outside the repo and never appear in these files.
+
+## x402 payment records (`x402/client.mjs`)
+
+`x402/client.mjs` writes `x402-payment-<ORDER_ID>.json` after a finalized
+sponsored payment (order id, amount, payee, buyer, badge, token id, tx hash,
+explorer link, timestamp, gate statement) and
+`x402-payment-<ORDER_ID>-refused.json` on a refusal, with `nothingSent: true`
+and the reasons. The clean two-layer refusal is
+`x402-payment-ord-x402-demo-refusal-2-refused.json` (client gate + facilitator
+`/verify` `recipient_mismatch`). The earlier `...-refusal-1-...` record shows
+only the client-gate refusal: its facilitator check could not run because the
+default wrong-payee address fails checksum. Reproduce the two-layer refusal
+with `DEMO_WRONG_PAYEE` as documented in `x402/README.md`.

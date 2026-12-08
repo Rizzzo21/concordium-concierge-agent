@@ -16,7 +16,7 @@ registration is complete and on-chain:
 | Agent token | `1910` (`tokenIdHex` `7607000000000000`) |
 | Badge | `JyP9W7akdeDX8D8wC92EB` |
 | Owner account | `3nAq7mYpTPm159mQQ53Y4xDJVgLKvFi3D58MLB7ZaxAbcMAd3v` |
-| Card | pinned on-chain via `setAgentURI` — [pin tx `c9eff555…8172`](https://ccdexplorer.io/testnet/transaction/c9eff5560fa04ab1cd36a1bff8ef97f581a62b5201bba939cdd16eb1b6788172) |
+| Card | pinned on-chain via `setAgentURI` — [pin tx `c9eff556…8172`](https://ccdexplorer.io/testnet/transaction/c9eff5560fa04ab1cd36a1bff8ef97f581a62b5201bba939cdd16eb1b6788172) |
 | Card sha256 | `a52a6a2e789869e48135d06a1e05c0a9ed7dfe5e70fd61f65a32ce3d5bff2fb1` |
 | MCP `check-badge` | `badge_valid: true`, no issues |
 
@@ -26,6 +26,9 @@ hardcodes `main` in the raw URL), so pushes must go to `main`.
 
 Anyone can re-check this from a clean clone with `node verify.mjs` (see
 "Reproduce").
+
+Full submission write-up: `WRITEUP.md`. Recorded demo (2:28, unlisted):
+<https://youtu.be/vFOKjYbXftQ>.
 
 ## What this proves — and what it does not
 
@@ -42,9 +45,17 @@ Anyone can re-check this from a clean clone with `node verify.mjs` (see
   binds it to a real person via a real identity provider.*
 - The badge verifies the registry binding (owner, card hash, status) — not
   that the card's claims are true.
-- There is no payment flow in this repo yet. The planned next step is a
-  verify-then-pay testnet CCD transfer, honestly called a *payment*, not
-  escrow.
+- There are two verified payment flows in this repo, both honestly called
+  *payments*, not escrow. `pay.mjs` is an identity-gated plain CCD transfer
+  (1 CCD, `TransferWithMemo`, memo `ord-concierge-demo-1`): the payer checks
+  the badge is valid, the status is Active, and the payee is the on-chain
+  owner before sending, and refuses a wrong payee with nothing sent
+  ([tx `fb59e79e…3c87`](https://ccdexplorer.io/testnet/transaction/fb59e79e27ee5f90e3e8f8c2986407e98d42b1964075917e777f52b981343c87), block 51,782,924).
+  `x402/` is the second leg: a 1 CCD sponsored payment through the full x402
+  402 flow, where the Concierge facilitator pays the network fee
+  ([tx `a450e2d4…b3ad`](https://ccdexplorer.io/testnet/transaction/a450e2d4164eb34fbafd05314af2dddfe31513ac700377cdecfcbecb436ab3ad), block 51,783,728).
+  Refusals are proven at both layers; see `WRITEUP.md` §2.2–2.4 and
+  `evidence/`.
 
 ## What changed vs the reference implementation
 
@@ -146,11 +157,16 @@ hex as a vendored data file. The on-chain module is the authoritative source.
   above). Do not regenerate it with `register.mjs`.
 - `run_results.json` — local run state (gitignored, never commit).
   `run_results.template.json` shows its shape with no secrets.
+- `pay.mjs` — identity-gated plain CCD payment (see "What this proves").
+- `x402/` — x402 "exact" sponsored payment demo (own package, web-sdk
+  12.1.0); see `x402/README.md`.
 - `evidence/` — `results.public.json`: the Concierge's public on-chain facts
   (address, badge, token, card hash, tx hashes), used by `verify.mjs` on a
-  fresh clone. Hand-assembled from the local run state; no code writes to
-  this folder. `pay.mjs` writes `payment-<ORDER_ID>.json` / `-refused.json`
-  records here (public facts only). No seed, no `idObject`, no `credId` — ever.
+  fresh clone. `results.public.json` is hand-assembled from the local run
+  state; `pay.mjs` writes `payment-<ORDER_ID>.json` / `-refused.json`
+  records here, and `x402/client.mjs` writes `x402-payment-<ORDER_ID>.json` /
+  `-refused.json` records (public facts only). No seed, no `idObject`, no
+  `credId` — ever.
 - `LICENSE` (MIT, original copyright retained), `ATTRIBUTION.md`.
 
 ## Limitations

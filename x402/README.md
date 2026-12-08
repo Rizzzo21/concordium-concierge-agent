@@ -36,7 +36,9 @@ node facilitator.mjs
 node server.mjs
 
 # terminal 3 — refusal demo first (sends nothing; exits 2)
-ORDER_ID=ord-x402-demo-refusal-1 node client.mjs --refuse-demo
+# DEMO_WRONG_PAYEE must be a valid-format address other than the Concierge;
+# the buyer address below is the one used for the recorded two-layer refusal.
+DEMO_WRONG_PAYEE=3Nnk3Mtav1PwajSvs7QbBneUf2cbioVwZ7762XoCLvktB46hc6 ORDER_ID=ord-x402-demo-refusal-2 node client.mjs --refuse-demo
 
 # then the live 1 CCD payment (~10 s to finalize)
 ORDER_ID=ord-x402-demo-1 node client.mjs
@@ -44,7 +46,9 @@ ORDER_ID=ord-x402-demo-1 node client.mjs
 
 Env (all optional): `ORDER_ID`, `PAY_AMOUNT_CCD` (default 1; set the same value for server and client),
 `FACILITATOR_URL` (`http://127.0.0.1:4021`), `SERVER_URL` (`http://127.0.0.1:4022`), `FACILITATOR_PORT`,
-`SERVER_PORT`, `MAX_SPONSOR_CCD` (5), `BUYER_SEED_FILE`, `BUYER_STATE_FILE`, `CONCIERGE_SEED_FILE`.
+`SERVER_PORT`, `MAX_SPONSOR_CCD` (5), `BUYER_SEED_FILE`, `BUYER_STATE_FILE`, `CONCIERGE_SEED_FILE`,
+`DEMO_WRONG_PAYEE` (wrong-payee address for `--refuse-demo`; the default fails checksum, so set this to
+demonstrate the facilitator layer — see below).
 
 Exit codes (client): `0` paid · `2` refused, nothing sent · `3` settled but response/evidence inconsistent · `1` other error.
 
@@ -54,7 +58,10 @@ The client takes the real 402, swaps `payTo` for a wrong address, and (1) shows 
 (2) builds a buyer-signed payload for the wrong payee and asks the facilitator's `/verify` to check it against the
 real requirements. The facilitator refuses (recipient mismatch). `/settle` is never called, the sponsor slot is
 empty so the payload cannot be broadcast, and `../evidence/x402-payment-<ORDER_ID>-refused.json` records
-`nothingSent: true`.
+`nothingSent: true`. The recorded two-layer refusal is
+`../evidence/x402-payment-ord-x402-demo-refusal-2-refused.json`. An earlier run
+(`...-refusal-1-...`) recorded only the client-gate refusal, because the default wrong-payee address fails
+checksum and the facilitator check could not run — hence `DEMO_WRONG_PAYEE` above.
 
 ## Evidence
 
