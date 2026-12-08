@@ -1,11 +1,20 @@
 # Evidence
 
-Contains `results.public.json`: the Concierge's public, on-chain facts
-(address, badge token, token id, registry instance, card URL and sha256, and
-the credential/register/pin transaction hashes). It was assembled by hand from
-the local `run_results.json`; the code that writes here is `pay.mjs` (the
-`payment-*.json` files below) and `x402/client.mjs` (the `x402-payment-*.json`
-files below).
+Holds seven files:
+
+- `README.md`: this file.
+- `results.public.json`: the Concierge's public, on-chain facts (address, badge
+  token, token id, registry instance, card URL and sha256, and the
+  credential/register/pin transaction hashes), assembled by hand from the local
+  `run_results.json`.
+- `payment-ord-concierge-demo-1.json`: the finalized gated payment (`pay.mjs`).
+- `payment-ord-demo-refusal-1-refused.json`: the gate's refusal, nothing sent
+  (`pay.mjs`).
+- `x402-payment-ord-x402-demo-1.json`: the finalized x402 sponsored payment
+  (`x402/client.mjs`).
+- `x402-payment-ord-x402-demo-refusal-1-refused.json` and
+  `x402-payment-ord-x402-demo-refusal-2-refused.json`: the x402 refusals
+  (`x402/client.mjs`).
 `node verify.mjs` reads it when `run_results.json` is absent (fresh clone).
 
 Rules for this folder:

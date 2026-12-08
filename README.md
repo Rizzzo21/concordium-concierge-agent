@@ -29,6 +29,7 @@ Anyone can re-check this from a clean clone with `node verify.mjs` (see
 
 Full submission write-up: `WRITEUP.md`. Recorded demo (2:28, unlisted):
 <https://youtu.be/vFOKjYbXftQ>.
+Terminal capture of the verification run: https://youtu.be/yolFWMpImR8
 
 ## What this proves — and what it does not
 
@@ -54,6 +55,9 @@ Full submission write-up: `WRITEUP.md`. Recorded demo (2:28, unlisted):
   `x402/` is the second leg: a 1 CCD sponsored payment through the full x402
   402 flow, where the Concierge facilitator pays the network fee
   ([tx `a450e2d4…b3ad`](https://ccdexplorer.io/testnet/transaction/a450e2d4164eb34fbafd05314af2dddfe31513ac700377cdecfcbecb436ab3ad), block 51,783,728).
+  In this demo the sponsor and the payee are the same account, so the
+  Concierge subsidizes its own buyer's fee. The mechanism is the same when
+  the sponsor is a separate party, which is what a hosted facilitator would be.
   Refusals are proven at both layers; see `WRITEUP.md` §2.2–2.4 and
   `evidence/`.
 

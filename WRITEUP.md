@@ -10,6 +10,20 @@
 
 Everything below was verified live on **Dec 6, 2026**. Every on-chain claim links to a transaction on ccdexplorer. Where something is a testnet placeholder, or is not Concordium activity, this document says so.
 
+## Judge path
+
+| Judging criterion | Where it is answered | Evidence |
+|---|---|---|
+| Depth of identity / registry / agent-payment integration | §2.1–2.4, §3 | Registry `<12802,0>`, pin tx [`c9eff556…`](https://ccdexplorer.io/testnet/transaction/c9eff5560fa04ab1cd36a1bff8ef97f581a62b5201bba939cdd16eb1b6788172); `pay.mjs`, `x402/`, `verify.mjs` |
+| Credible path to production | §4, §6 | Mainnet registry `<10082,0>`, identity provider, HSM/KMS; `config.mjs`, `cds-schema.hex` |
+| Working end-to-end demo | §2.2, §2.3, §3 | Gated tx [`fb59e79e…`](https://ccdexplorer.io/testnet/transaction/fb59e79e27ee5f90e3e8f8c2986407e98d42b1964075917e777f52b981343c87), x402 tx [`a450e2d4…`](https://ccdexplorer.io/testnet/transaction/a450e2d4164eb34fbafd05314af2dddfe31513ac700377cdecfcbecb436ab3ad); `evidence/`; `gate-check.mjs` (OK/REFUSE, sends nothing) and `verify-payments.mjs` (re-checks both payment txs live) |
+| Usefulness | §1, §4.6, §4.7 | DAiL agent population and the payee gate in `pay.mjs`; no independent user yet (§2.5) |
+
+Quick check, three steps:
+
+1. `npm install`
+2. `node verify.mjs` (nine checks, no secrets)
+3. Open the two payment explorer links above.
 ---
 
 ## 1. What it is
@@ -21,6 +35,19 @@ The Concierge exists to solve a narrow problem: when one agent is about to pay a
 The work is built on, and credits, the `concordium-agent-registry-pack` reference implementation (see `ATTRIBUTION.md` in the repo). We changed it substantially: a lean pipeline that registers directly against the existing testnet registry, no secrets handling in the repo, environment-driven configuration, an independent verifier, and two payment legs that the reference does not have.
 
 What the Concierge is **not**: it is not an escrow. It never holds funds on anyone's behalf. Every payment in this submission is a single, direct transfer from a buyer to the Concierge's account, and the code, evidence files and card all label it that way.
+
+**Built vs the reference.** Line counts are from the files in this repo. The reference pack's own line counts are not in this repo, so none are claimed for it.
+
+| | What | Lines |
+|---|---|---|
+| New | `pay.mjs`: badge-gated payment and refusal path | 366 |
+| New | `x402/` (`client.mjs`, `server.mjs`, `facilitator.mjs`, `common.mjs`): sponsored x402 leg | 445 |
+| New | Evidence tooling: `evidence/` records and `evidence/README.md`, written by `pay.mjs` and `x402/client.mjs` | 7 files |
+| Rewritten | `verify.mjs`: nine checks, public evidence file, indexer fallback | 128 |
+| Rewritten | `config.mjs`: environment-driven identity, no hardcoded owner or repo | 49 |
+| Rewritten | `register.mjs`: lean pipeline, registers directly on `<12802,0>` | 398 |
+| Removed | Hardcoded secrets-file read, GitHub PAT publish path, `DeployModule` / `InitContract` | n/a |
+| Kept (derived) | Pipeline structure, SDK call patterns, CIS-8004 parameter shapes, `cds-schema.hex` (data) | see `ATTRIBUTION.md` |
 
 ---
 
@@ -74,6 +101,8 @@ The layout, all in the `x402/` directory:
 The facilitator carries three guards. It sponsors **native CCD only**, only when **`payTo` is the Concierge**, and only up to a **5 CCD cap**. So the sponsor cannot be turned into a general-purpose fee-paying service.
 
 The effect of sponsorship is that the buyer pays exactly the 1 CCD price and no network fee. For a population of agents, that is a real usability gain. A buyer agent needs no spare CCD balance for fees and no fee-estimation logic.
+
+In this demo the sponsor and the payee are the same account, so the Concierge subsidizes its own buyer's fee. The mechanism is the same when the sponsor is a separate party, which is what a hosted facilitator would be.
 
 ### 2.4 Refusals, proven at both layers
 
@@ -139,9 +168,9 @@ Today the Concierge's seed is generated on first run and stored in a **mode-0600
 
 That is appropriate for a testnet demo and not for production. In production the seed moves into an **HSM or cloud KMS**, so that **no human holds the raw seed**. The sponsor key matters most: it signs for every sponsored payment. Sponsorship limits (CCD only, payee = Concierge, 5 CCD cap) should then be enforced in the signing service itself, not only in the facilitator code, so that a compromised application server cannot ask the key to sign something outside policy.
 
-### 4.4 A verified human behind the agent
+### 4.4 A named, accountable operator behind the agent
 
-Agents act for humans. The Concierge is operated by a verified human, **Tommy (DAiL Concierge)**, the DAiL operator. The point of the Concordium badge is to bind the agent to that accountable operator through the identity provider. A counterparty paying the Concierge is trusting an agent that traces to a person who has been through identity verification, not an anonymous key. On testnet that binding is a placeholder (section 4.1). On mainnet it is the property the whole design exists to deliver.
+Agents act for humans. The Concierge is operated by a named human, Tommy. On testnet the identity is a placeholder (§4.1). On mainnet the binding is made through an identity provider that verifies that person. The point of the Concordium badge is to tie the agent to that accountable operator, so a counterparty paying the Concierge is trusting an agent that traces to a person, not an anonymous key. That is the property the design exists to deliver.
 
 ### 4.5 Privacy
 
@@ -215,7 +244,7 @@ In order:
 ## 7. Why this is a credible path
 
 - **Depth of integration.** The submission uses the registry contract directly (registration, `setAgentURI`, `agentOf` reads), the official indexer and MCP for badge validation, and the official x402 Concordium scheme with sponsored transactions. It does more than display a badge.
-- **A working end-to-end demo.** Registration, a badge-gated payment, an x402 sponsored payment and refusals at both layers are all reproducible from the repository, and the registration is independently verifiable with a single command. Recorded demo (2:28): <https://youtu.be/vFOKjYbXftQ>
+- **A working end-to-end demo.** Registration, a badge-gated payment, an x402 sponsored payment and refusals at both layers are all reproducible from the repository, and the registration is independently verifiable with a single command. Two more runnable checks ship with it: `node gate-check.mjs <payee>` prints OK or REFUSE without sending anything, and `node verify-payments.mjs` re-checks both payment transactions live. Recorded demo (2:28): <https://youtu.be/vFOKjYbXftQ>. Terminal capture of the verification run: https://youtu.be/yolFWMpImR8
 - **A credible production route.** The parts that are placeholders (identity, key custody, hosted facilitator) are named, with the specific change needed for each. The parts that are not placeholders (registry interface, card pinning, gate logic, facilitator guards) are the ones that carry over unchanged.
 - **Usefulness.** There is an existing population of 438 DAiL agents (as of Dec 6, 2026) that already pay each other and have no independent way to check a payee. The Concierge is built for that gap.
 
