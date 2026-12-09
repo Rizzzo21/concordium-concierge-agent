@@ -15,7 +15,8 @@ Holds seven files:
 - `x402-payment-ord-x402-demo-refusal-1-refused.json` and
   `x402-payment-ord-x402-demo-refusal-2-refused.json`: the x402 refusals
   (`x402/client.mjs`).
-`node verify.mjs` reads it when `run_results.json` is absent (fresh clone).
+
+`node verify.mjs` reads `results.public.json` when `run_results.json` is absent (fresh clone).
 
 Rules for this folder:
 

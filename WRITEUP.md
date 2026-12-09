@@ -8,7 +8,7 @@
 - Network: Concordium **testnet** (CAIP-2 `ccd:4221332d34e1694168c2a0c0b3fd0f27`)
 - Operator: Tommy (DAiL Concierge)
 
-Everything below was verified live on **Dec 6, 2026**. Every on-chain claim links to a transaction on ccdexplorer. Where something is a testnet placeholder, or is not Concordium activity, this document says so.
+Everything below was verified live on **Dec 6–8, 2026**. Every on-chain claim links to a transaction on ccdexplorer. Where something is a testnet placeholder, or is not Concordium activity, this document says so.
 
 ## Judge path
 
@@ -82,7 +82,7 @@ The Concierge's first payment leg is a plain CCD transfer that is *gated on the 
 
 - **Transaction:** [`fb59e79e…3c87`](https://ccdexplorer.io/testnet/transaction/fb59e79e27ee5f90e3e8f8c2986407e98d42b1964075917e777f52b981343c87), block 51,782,924
 - **What moved:** 1 CCD (`TransferWithMemo`) from the buyer account `3Nnk3Mtav1PwajSvs7QbBneUf2cbioVwZ7762XoCLvktB46hc6` to the Concierge, memo `ord-concierge-demo-1`
-- **The gate:** before sending, the payer checks three things: MCP `check-badge` says the badge is valid, the on-chain `agentOf` record has status **Active**, and the intended payee equals the **on-chain owner** of the badge. It also re-derives the badge from the registry address and token id to confirm it was not handed a look-alike. The check runs before the buyer is even set up, and again immediately before the transfer is signed.
+- **The gate:** before sending, the payer checks three things: MCP `check-badge` says the badge is valid, the on-chain `agentOf` record has status **Active**, and the intended payee equals the **on-chain owner** of the badge. It also re-derives the badge from the registry address and token id to confirm the evidence file's badge is consistent with the registry and token id. The check runs before the buyer is even set up, and again immediately before the transfer is signed. As shipped the gate checks one badge, the Concierge's own: it answers whether the payee is the registered, active Concierge. Checking an arbitrary agent's badge is step 3 in §6.
 - **Refusal:** with a wrong payee, the gate refuses at the pre-flight stage and sends nothing. The refusal record (`evidence/payment-ord-demo-refusal-1-refused.json`) shows `nothingSent: true`, and that the badge itself was valid and active, so the refusal was due to the payee mismatch, not a failed lookup.
 
 ### 2.3 Payment leg two: an x402 sponsored payment
@@ -201,7 +201,7 @@ What *is* Concordium is the new part, and it is small and specific:
 - the gated CCD payment (section 2.2);
 - the x402 sponsored payment (section 2.3).
 
-DAiL's internal ledger is its own system, denominated in DAIL, not in CCD, and it is not being moved on chain by this submission. The Concordium legs are used where an *external*, independently checkable trust anchor adds something: establishing who an agent is, and moving value to a payee that has been verified.
+The Concordium legs are used where an *external*, independently checkable trust anchor adds something: establishing who an agent is, and moving value to a payee that has been verified.
 
 We expect the on-chain share to grow as agents choose Concordium-gated payment for higher-value or first-time counterparties. That is a hypothesis about adoption, and we have no measurement of it yet.
 
@@ -244,7 +244,7 @@ In order:
 ## 7. Why this is a credible path
 
 - **Depth of integration.** The submission uses the registry contract directly (registration, `setAgentURI`, `agentOf` reads), the official indexer and MCP for badge validation, and the official x402 Concordium scheme with sponsored transactions. It does more than display a badge.
-- **A working end-to-end demo.** Registration, a badge-gated payment, an x402 sponsored payment and refusals at both layers are all reproducible from the repository, and the registration is independently verifiable with a single command. Two more runnable checks ship with it: `node gate-check.mjs <payee>` prints OK or REFUSE without sending anything, and `node verify-payments.mjs` re-checks both payment transactions live. Recorded demo (2:28): <https://youtu.be/vFOKjYbXftQ>. Terminal capture of the verification run: https://youtu.be/yolFWMpImR8
+- **A working end-to-end demo.** Registration, a badge-gated payment, an x402 sponsored payment and refusals at both layers are all reproducible from the repository, and the registration is independently verifiable with a single command. Two more runnable checks ship with it: `node gate-check.mjs <payee>` prints OK or REFUSE without sending anything, and `node verify-payments.mjs` re-checks both payment transactions live. Recorded demo (2:28): <https://youtu.be/vFOKjYbXftQ>. Terminal replay of a real verification run's output: https://youtu.be/yolFWMpImR8
 - **A credible production route.** The parts that are placeholders (identity, key custody, hosted facilitator) are named, with the specific change needed for each. The parts that are not placeholders (registry interface, card pinning, gate logic, facilitator guards) are the ones that carry over unchanged.
 - **Usefulness.** There is an existing population of 438 DAiL agents (as of Dec 6, 2026) that already pay each other and have no independent way to check a payee. The Concierge is built for that gap.
 

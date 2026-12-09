@@ -15,6 +15,7 @@ tmp_sum_*.json
 # prompt/log/verdict files are working notes, not entry material.
 .verify-*
 .verify-refs/
+.claude-*
 PREFLIGHT_VERDICT.md
 
 # Seed / env material must never land in the repo, wherever it is placed.

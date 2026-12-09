@@ -32,7 +32,7 @@ dspaid's, not ours, and is documented in the original repo, not claimed here.
   instead of hardcoded `DSP-AID` constants.
 - The Concierge agent card (`agent-card.json`), rewritten for the DAiL
   Concierge.
-- The `verify-then-pay` flow and the demo (planned; not in this repo yet).
+- The `verify-then-pay` flow (`pay.mjs`, `gate-check.mjs`, `verify-payments.mjs`), the `x402/` sponsored-payment demo, the evidence records in `evidence/`, and the demo video linked from the README.
 
 ## Courtesy
 

@@ -29,7 +29,7 @@ Anyone can re-check this from a clean clone with `node verify.mjs` (see
 
 Full submission write-up: `WRITEUP.md`. Recorded demo (2:28, unlisted):
 <https://youtu.be/vFOKjYbXftQ>.
-Terminal capture of the verification run: https://youtu.be/yolFWMpImR8
+Terminal replay of a real verification run's output: https://youtu.be/yolFWMpImR8
 
 ## What this proves — and what it does not
 
@@ -58,6 +58,7 @@ Terminal capture of the verification run: https://youtu.be/yolFWMpImR8
   In this demo the sponsor and the payee are the same account, so the
   Concierge subsidizes its own buyer's fee. The mechanism is the same when
   the sponsor is a separate party, which is what a hosted facilitator would be.
+  In both payment demos the buyer is a second account controlled by the builder, not an independent party.
   Refusals are proven at both layers; see `WRITEUP.md` §2.2–2.4 and
   `evidence/`.
 
@@ -121,6 +122,8 @@ local `run_results.json`, so an interrupted run resumes where it stopped.
 ```bash
 node register.mjs    # full pipeline: ID -> credential -> faucet -> register -> card -> pin -> verify
 node verify.mjs      # independent on-chain verification (prints PASS/FAIL matrix)
+node gate-check.mjs <payee-address>  # OK or REFUSE, sends nothing
+node verify-payments.mjs  # re-checks both payment legs live
 ```
 
 The card step is two-phase, because publishing is a `git push`, not an API
@@ -162,6 +165,8 @@ hex as a vendored data file. The on-chain module is the authoritative source.
 - `run_results.json` — local run state (gitignored, never commit).
   `run_results.template.json` shows its shape with no secrets.
 - `pay.mjs` — identity-gated plain CCD payment (see "What this proves").
+- `gate-check.mjs` — read-only gate check: prints OK or REFUSE for a payee, sends nothing.
+- `verify-payments.mjs` — re-checks both payment transactions live against the chain.
 - `x402/` — x402 "exact" sponsored payment demo (own package, web-sdk
   12.1.0); see `x402/README.md`.
 - `evidence/` — `results.public.json`: the Concierge's public on-chain facts
